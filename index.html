@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Сайт до Пасхи</title>
+    <style>
+        body {
+            background-color: beige;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+        h1 {
+            color: orange;
+            font-size: 60px;
+        }
+        #counter {
+            margin-top: 30px;
+            font-size: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Христос Воскресе</h1>
+    <div id="counter">Залишилось днів до Пасхи: <span id="days"></span></div>
+
+    <script>
+        function calculateDaysUntilEaster() {
+            // Задаємо дату Пасхи. Наприклад, у 2026 році Пасха — 5 квітня.
+            const easterDate = new Date('2026-04-05');
+            const today = new Date();
+            const timeDiff = easterDate - today;
+            const daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+            document.getElementById('days').textContent = daysDiff;
+        }
+
+        // Викликаємо функцію при завантаженні сторінки
+        calculateDaysUntilEaster();
+    </script>
+</body>
+</html>
